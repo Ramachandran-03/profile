@@ -603,19 +603,50 @@
 
         </div>
 
-        <form class="contact-form">
+       <form 
+  action="https://api.web3forms.com/submit" 
+  method="POST"
+  class="contact-form"
+>
 
-          <input type="text" placeholder="Your Name" required>
+  <input 
+    type="hidden" 
+    name="access_key" 
+    value="d2aca274-fd77-44bc-8e7e-4bf663824cd6"
+  >
 
-          <input type="email" placeholder="Your Email" required>
+  <input 
+    type="text" 
+    name="name" 
+    placeholder="Your Name"
+    required
+  >
 
-          <textarea rows="6" placeholder="Project Details"></textarea>
+  <input 
+    type="email" 
+    name="email" 
+    placeholder="Your Email"
+    required
+  >
 
-          <button type="submit">
-            Send Inquiry
-          </button>
+  <input 
+    type="text" 
+    name="subject" 
+    placeholder="Project Type"
+  >
 
-        </form>
+  <textarea 
+    name="message" 
+    rows="6"
+    placeholder="Tell me about your project..."
+    required
+  ></textarea>
+
+  <button type="submit">
+    Send Inquiry
+  </button>
+
+</form>
 
       </div>
 
