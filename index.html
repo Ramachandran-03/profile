@@ -641,42 +641,118 @@
 
   <!-- JAVASCRIPT -->
 
-  <script>
+ <script>
 
-    const projectsGrid = document.getElementById("projectsGrid");
+const projectsGrid = document.getElementById("projectsGrid");
 
-    const categories = [
-      "Web Development",
-      "Mobile App",
-      "Billing Software",
-      "Logo Design"
-    ];
+const projectTypes = [
+  "E-Commerce Website",
+  "Restaurant Billing Software",
+  "School Management App",
+  "Real Estate Website",
+  "Medical Billing System",
+  "Gym Management Website",
+  "Hotel Booking App",
+  "Travel Agency Website",
+  "Fashion Brand Website",
+  "Mobile Shop Billing Software"
+];
 
-    for(let i=1; i<=108; i++){
+const descriptions = [
+  "Designed a modern responsive website with smooth UI/UX experience and fast loading performance for business growth.",
+  
+  "Developed a professional billing software with invoice management, customer tracking and secure data handling system.",
+  
+  "Created a powerful mobile application with modern interface, real-time updates and premium user experience.",
+  
+  "Built a creative branding website with animations, lead generation forms and SEO-friendly structure.",
+  
+  "Designed a complete digital solution with attractive interface, responsive layout and business automation features.",
+  
+  "Developed an easy-to-use admin dashboard with secure login, analytics and customer management system.",
+  
+  "Created a visually appealing website with mobile optimization and smooth navigation for better customer engagement.",
+  
+  "Built an advanced application with scalable architecture, fast performance and modern design standards.",
+  
+  "Designed a premium business portfolio website with animations and high conversion lead generation sections.",
+  
+  "Created a smart software solution with inventory tracking, reporting system and responsive dashboard."
+];
 
-      const project = document.createElement("div");
+const reviews = [
+  "Excellent service and very professional work. Highly recommended freelancer!",
+  
+  "The website design was modern and attractive. Great support throughout the project.",
+  
+  "Very affordable pricing and fast delivery. Totally satisfied with the final output.",
+  
+  "Amazing UI/UX design and smooth functionality. My business growth improved a lot.",
+  
+  "Professional developer with creative ideas and excellent communication skills.",
+  
+  "Delivered the project on time with premium quality design and clean coding.",
+  
+  "The billing software works perfectly and made my business management much easier.",
+  
+  "Very responsive and supportive freelancer. I will definitely work again.",
+  
+  "Beautiful animations and modern layout. My customers loved the website.",
+  
+  "Best freelancer for business websites, apps and software development."
+];
 
-      project.classList.add("project-card");
+for(let i = 1; i <= 108; i++){
 
-      project.innerHTML = `
-        <div class="project-image"></div>
+  const project = document.createElement("div");
 
-        <div class="project-content">
+  project.classList.add("project-card");
 
-          <span>${categories[i % 4]}</span>
+  project.innerHTML = `
 
-          <h3>Project ${i}</h3>
+    <div class="project-content">
 
-          <p>
-            Modern business project with responsive design,
-            premium UI/UX and high performance.
-          </p>
+      <span>${projectTypes[i % projectTypes.length]}</span>
 
-        </div>
-      `;
+      <h3>Project ${i}</h3>
 
-      projectsGrid.appendChild(project);
-    }
+      <p style="margin-bottom:20px;">
+        ${descriptions[i % descriptions.length]}
+      </p>
+
+      <div style="
+        background: rgba(255,255,255,0.05);
+        padding: 18px;
+        border-radius: 15px;
+        border-left: 4px solid #00ffff;
+      ">
+
+        <h4 style="
+          margin-bottom:10px;
+          color:#00ffff;
+          font-size:16px;
+        ">
+          Customer Review
+        </h4>
+
+        <p style="
+          color:#cccccc;
+          line-height:1.7;
+          font-style:italic;
+        ">
+          “${reviews[i % reviews.length]}”
+        </p>
+
+      </div>
+
+    </div>
+
+  `;
+
+  projectsGrid.appendChild(project);
+}
+
+</script>
 
     // CONTACT FORM
 
