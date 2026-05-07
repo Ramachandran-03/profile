@@ -1,0 +1,694 @@
+<!-- File Name: index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAMACHANDRAN K | Freelancer</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    header{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.5);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    nav{
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    .logo span{
+      color:#00ffff;
+    }
+
+    .menu{
+      display:flex;
+      gap:30px;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    .menu a:hover{
+      color:#00ffff;
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:100px 20px;
+      position:relative;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      width:600px;
+      height:600px;
+      background:linear-gradient(#00ffff,#ff00ff);
+      filter:blur(180px);
+      opacity:0.2;
+      border-radius:50%;
+      animation:move 8s infinite alternate;
+    }
+
+    @keyframes move{
+      from{
+        transform:translateY(-50px);
+      }
+      to{
+        transform:translateY(50px);
+      }
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:1;
+      max-width:900px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:10px 20px;
+      border:1px solid rgba(255,255,255,0.2);
+      border-radius:30px;
+      margin-bottom:20px;
+      color:#00ffff;
+      background:rgba(255,255,255,0.05);
+    }
+
+    .hero h1{
+      font-size:70px;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero h1 span{
+      background:linear-gradient(to right,#00ffff,#ff00ff);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      color:#cccccc;
+      line-height:1.8;
+      font-size:20px;
+    }
+
+    .buttons{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border-radius:50px;
+      text-decoration:none;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    .btn-primary{
+      background:#00ffff;
+      color:black;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px);
+    }
+
+    .btn-secondary{
+      border:1px solid white;
+      color:white;
+    }
+
+    .btn-secondary:hover{
+      background:white;
+      color:black;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:100px 20px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:50px;
+      margin-top:10px;
+    }
+
+    .section-title span{
+      color:#00ffff;
+      font-weight:bold;
+      letter-spacing:2px;
+    }
+
+    /* ABOUT */
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .about-box{
+      background:rgba(255,255,255,0.05);
+      padding:40px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.3s;
+    }
+
+    .about-box:hover{
+      transform:translateY(-10px);
+      border-color:#00ffff;
+    }
+
+    /* SERVICES */
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .service-card{
+      background:rgba(255,255,255,0.05);
+      padding:40px;
+      border-radius:25px;
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .service-card:hover{
+      transform:translateY(-10px);
+      border-color:#00ffff;
+    }
+
+    .service-card i{
+      font-size:50px;
+      margin-bottom:20px;
+      color:#00ffff;
+    }
+
+    .service-card h3{
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    .service-card p{
+      color:#cccccc;
+      line-height:1.7;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .project-card{
+      background:rgba(255,255,255,0.05);
+      border-radius:25px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.3s;
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      border-color:#00ffff;
+    }
+
+    .project-image{
+      height:220px;
+      background:linear-gradient(135deg,#00ffff33,#ff00ff33);
+    }
+
+    .project-content{
+      padding:25px;
+    }
+
+    .project-content span{
+      color:#00ffff;
+      font-size:14px;
+    }
+
+    .project-content h3{
+      margin:15px 0;
+      font-size:24px;
+    }
+
+    .project-content p{
+      color:#cccccc;
+      line-height:1.6;
+    }
+
+    /* CONTACT */
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:40px;
+    }
+
+    .contact-box,
+    .contact-form{
+      background:rgba(255,255,255,0.05);
+      padding:40px;
+      border-radius:25px;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      margin-bottom:20px;
+      padding:15px;
+      border:none;
+      outline:none;
+      border-radius:15px;
+      background:rgba(255,255,255,0.05);
+      color:white;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .contact-form button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:15px;
+      background:#00ffff;
+      color:black;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .contact-form button:hover{
+      transform:translateY(-5px);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      border-top:1px solid rgba(255,255,255,0.1);
+      color:#999;
+    }
+
+    /* WHATSAPP */
+
+    .whatsapp{
+      position:fixed;
+      right:25px;
+      bottom:25px;
+      width:65px;
+      height:65px;
+      background:#25D366;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      font-size:32px;
+      text-decoration:none;
+      box-shadow:0 10px 30px rgba(37,211,102,0.5);
+      z-index:1000;
+      animation:bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:45px;
+      }
+
+      .menu{
+        gap:15px;
+        font-size:14px;
+      }
+
+      .section-title h2{
+        font-size:38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header>
+    <nav>
+      <div class="logo">RAMACHANDRAN <span>K</span></div>
+
+      <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#works">My Works</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <div class="tag">
+        3+ Years Experience • Freelancer
+      </div>
+
+      <h1>
+        Build Your <span>Digital Future</span>
+      </h1>
+
+      <p>
+        Web Development, App Development, Billing Software,
+        Logo Design & Advertising Brochure Design with
+        affordable pricing and modern UI/UX experience.
+      </p>
+
+      <div class="buttons">
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+        <a href="#works" class="btn btn-secondary">View Projects</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="container">
+
+      <div class="section-title">
+        <span>ABOUT</span>
+        <h2>Who Am I?</h2>
+      </div>
+
+      <div class="about-grid">
+
+        <div class="about-box">
+          <h2 style="margin-bottom:20px;">
+            RAMACHANDRAN K
+          </h2>
+
+          <p style="line-height:1.8;color:#cccccc;">
+            I am a professional freelancer with 3 years of experience in
+            web development, mobile app development, billing software,
+            logo designing, and advertising brochure creation.
+          </p>
+        </div>
+
+        <div class="about-box">
+          <h2 style="margin-bottom:20px;">
+            Why Choose Me?
+          </h2>
+
+          <p style="line-height:1.8;color:#cccccc;">
+            ✔ Affordable Price <br><br>
+            ✔ Modern UI/UX Design <br><br>
+            ✔ Fast Delivery <br><br>
+            ✔ Responsive Support <br><br>
+            ✔ 100+ Completed Projects
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <div class="container">
+
+      <div class="section-title">
+        <span>SERVICES</span>
+        <h2>What I Offer</h2>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <i class="fa-solid fa-code"></i>
+          <h3>Website Development</h3>
+          <p>Modern responsive websites for businesses and startups.</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <h3>App Development</h3>
+          <p>Android and cross-platform mobile applications.</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          <h3>Billing Software</h3>
+          <p>Custom billing and management software solutions.</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fa-solid fa-pen-nib"></i>
+          <h3>Logo Design</h3>
+          <p>Creative logo designs for your business branding.</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fa-solid fa-bullhorn"></i>
+          <h3>Brochure Design</h3>
+          <p>Professional advertising brochure and poster designs.</p>
+        </div>
+
+        <div class="service-card">
+          <i class="fa-solid fa-palette"></i>
+          <h3>UI/UX Design</h3>
+          <p>Beautiful user interface and user experience design.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="works">
+
+    <div class="container">
+
+      <div class="section-title">
+        <span>MY WORKS</span>
+        <h2>100+ Projects</h2>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="section-title">
+        <span>CONTACT</span>
+        <h2>Let's Work Together</h2>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-box">
+
+          <h2 style="margin-bottom:25px;">
+            Contact Details
+          </h2>
+
+          <p style="margin-bottom:20px;color:#cccccc;">
+            <strong>Phone:</strong><br>
+            7604859105
+          </p>
+
+          <p style="margin-bottom:20px;color:#cccccc;">
+            <strong>Email:</strong><br>
+            ramachandrankannan03@gmail.com
+          </p>
+
+        </div>
+
+        <form class="contact-form">
+
+          <input type="text" placeholder="Your Name" required>
+
+          <input type="email" placeholder="Your Email" required>
+
+          <textarea rows="6" placeholder="Project Details"></textarea>
+
+          <button type="submit">
+            Send Inquiry
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 RAMACHANDRAN K • Freelancer Portfolio
+  </footer>
+
+  <!-- WHATSAPP -->
+
+  <a
+    href="https://wa.me/917604859105"
+    target="_blank"
+    class="whatsapp"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    const projectsGrid = document.getElementById("projectsGrid");
+
+    const categories = [
+      "Web Development",
+      "Mobile App",
+      "Billing Software",
+      "Logo Design"
+    ];
+
+    for(let i=1; i<=108; i++){
+
+      const project = document.createElement("div");
+
+      project.classList.add("project-card");
+
+      project.innerHTML = `
+        <div class="project-image"></div>
+
+        <div class="project-content">
+
+          <span>${categories[i % 4]}</span>
+
+          <h3>Project ${i}</h3>
+
+          <p>
+            Modern business project with responsive design,
+            premium UI/UX and high performance.
+          </p>
+
+        </div>
+      `;
+
+      projectsGrid.appendChild(project);
+    }
+
+    // CONTACT FORM
+
+    document.querySelector(".contact-form")
+    .addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      alert("Thank You! Your inquiry has been submitted.");
+    });
+
+  </script>
+
+</body>
+</html>
